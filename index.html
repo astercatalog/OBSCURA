@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>THE ARCHIVE | 人物記録機関</title>
+<meta name="description" content="あらゆる世界に存在する人物を収集・記録する、正体不明のアーカイブ。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@300;400;500&display=swap');
+:root{--bg:#101114;--panel:#17191e;--panel2:#1d2026;--line:#383c45;--silver:#c4c8d0;--muted:#858b97;--white:#f1f1ef;--accent:#aeb6c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30343e 0%,#17191e 35%,var(--bg) 75%);color:var(--white);font-family:'Noto Serif JP',serif;font-weight:300;letter-spacing:.06em}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,#aeb6c4,transparent)}
+header{border-bottom:1px solid #ffffff18;background:#101114c9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:'Cormorant Garamond',serif;letter-spacing:.22em;font-size:22px}.brand small{display:block;font-family:'Noto Serif JP',serif;font-size:8px;color:var(--muted);letter-spacing:.25em;margin-top:3px}
+nav{display:flex;gap:28px;font-size:10px;letter-spacing:.18em;color:var(--silver)}nav a:hover{color:white}
+.hero{padding:94px 0 78px;text-align:center;position:relative}
+.seal{width:76px;height:76px;border:1px solid #9ea6b677;border-radius:50%;margin:0 auto 28px;display:grid;place-items:center;color:#c8ced8;font-family:'Cormorant Garamond';font-size:29px;position:relative}
+.seal:before,.seal:after{content:"";position:absolute;border:1px solid #9ea6b633;border-radius:50%;inset:7px}.seal:after{inset:-7px;border-style:dashed}
+.eyebrow{font-size:9px;letter-spacing:.32em;color:var(--muted)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,9vw,88px);font-weight:400;letter-spacing:.22em;margin:15px 0 8px;text-indent:.22em}
+.subtitle{font-size:11px;color:var(--silver);letter-spacing:.24em}
+.hero-copy{max-width:560px;margin:32px auto 0;color:#a8adb7;font-size:11px;line-height:2.5}
+.hero-meta{display:flex;justify-content:center;gap:34px;margin-top:40px;color:var(--muted);font-size:9px;letter-spacing:.15em}.hero-meta b{display:block;color:var(--silver);font-family:'Cormorant Garamond';font-size:22px;font-weight:400;margin-bottom:4px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.section{padding:68px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:20px}.section-kicker{font:10px 'Cormorant Garamond';letter-spacing:.25em;color:var(--muted)}h2{font:400 30px 'Cormorant Garamond',serif;letter-spacing:.12em;margin:7px 0 0}.section-note{font-size:9px;color:var(--muted);text-align:right;line-height:1.9}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.search{flex:1;min-width:190px;background:#17191e;border:1px solid var(--line);color:var(--white);padding:12px 14px;font-size:11px;outline:none}.search:focus{border-color:#9da6b8}.filter{background:#17191e;border:1px solid var(--line);color:var(--silver);padding:10px 14px;font-size:10px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.character{border:1px solid #ffffff1b;background:linear-gradient(145deg,#20232a,#15171b);min-height:260px;position:relative;overflow:hidden;cursor:pointer;transition:.25s}.character:hover{border-color:#9da6b877;transform:translateY(-3px)}.portrait{height:164px;background:radial-gradient(circle at 50% 35%,#535966,#252932 48%,#17191e 80%);display:grid;place-items:center;color:#aeb6c4;font:42px 'Cormorant Garamond';position:relative}.portrait:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff20}.portrait span{opacity:.65}.card-info{padding:17px 18px 19px}.record-no{font:9px 'Cormorant Garamond';color:#8d95a3;letter-spacing:.2em}.char-name{font-size:16px;letter-spacing:.12em;margin:8px 0 5px}.char-sub{font-size:9px;color:var(--muted)}.empty{grid-column:1/-1;border:1px dashed var(--line);padding:40px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+.notice{border:1px solid var(--line);background:linear-gradient(120deg,#1c1f25,#14161a);padding:25px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.notice h3{font:22px 'Cormorant Garamond';font-weight:400;letter-spacing:.15em;margin:0 0 8px}.notice p{font-size:10px;line-height:2;color:var(--muted);margin:0}.stamp{width:66px;height:66px;border:1px solid #8e98a766;border-radius:50%;display:grid;place-items:center;color:#aeb6c4;font:10px 'Cormorant Garamond';text-align:center;line-height:1.4;transform:rotate(-12deg)}
+footer{border-top:1px solid #ffffff18;padding:30px 0 42px;color:var(--muted);font-size:9px;letter-spacing:.13em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#08090bdc;backdrop-filter:blur(8px);z-index:10;display:none;overflow:auto;padding:25px}.modal.open{display:grid;place-items:center}.modal-box{width:min(650px,100%);background:#17191e;border:1px solid #69717e88;padding:30px;position:relative}.close{position:absolute;right:16px;top:12px;background:none;border:0;color:var(--silver);font-size:22px}.modal-label{font:10px 'Cormorant Garamond';letter-spacing:.22em;color:var(--muted)}.modal h2{font-size:36px;margin:12px 0}.modal-body{font-size:11px;line-height:2.4;color:#c0c4cc;white-space:pre-wrap}.modal-rule{height:1px;background:var(--line);margin:20px 0}
+@media(max-width:700px){.nav{height:64px}.brand{font-size:18px}nav{gap:13px;font-size:8px}.hero{padding:72px 0 58px}.hero-meta{gap:20px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.portrait{height:130px}.card-info{padding:13px}.char-name{font-size:14px}.section{padding:52px 0}.notice{padding:20px}.section-note{display:none}}
+@media(max-width:390px){nav{gap:8px}.grid{grid-template-columns:1fr 1fr}.portrait{height:112px}.hero-meta{gap:13px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#">THE ARCHIVE<small>INSTITUTION OF UNKNOWN RECORDS</small></a>
+  <nav><a href="#records">RECORDS</a><a href="#about">ABOUT</a></nav>
+</div></header>
+<main>
+<section class="hero wrap">
+  <div class="seal">A</div>
+  <div class="eyebrow">AN INDEPENDENT RECORDS INSTITUTION</div>
+  <h1>ARCHIVE</h1>
+  <div class="subtitle">人物記録保管機関</div>
+  <p class="hero-copy">世界、時代、種別を問わず。<br>あらゆる場所に存在する人物の記録を収集・保管する機関。<br>その設立者および所在地は、現在も明らかになっていない。</p>
+  <div class="hero-meta">
+    <div><b id="count">00</b>REGISTERED</div>
+    <div><b>UNKNOWN</b>ESTABLISHED</div>
+    <div><b>UNDISCLOSED</b>LOCATION</div>
+  </div>
+</section>
+<div class="rule"></div>
+<section class="section wrap" id="records">
+  <div class="section-head"><div><div class="section-kicker">CATALOGUE / 01</div><h2>収蔵記録</h2></div><div class="section-note">PERSONAL RECORDS<br>閲覧可能な記録一覧</div></div>
+  <div class="toolbar"><input class="search" id="search" placeholder="記録名・管理番号で検索"><select class="filter" id="category"><option value="all">すべての記録</option><option value="人間">人間</option><option value="非人間">非人間</option><option value="不明">分類不明</option></select></div>
+  <div class="grid" id="grid"></div>
+</section>
+<div class="rule"></div>
+<section class="section wrap" id="about">
+  <div class="section-head"><div><div class="section-kicker">INFORMATION / 02</div><h2>機関について</h2></div><div class="section-note">INSTITUTIONAL<br>INFORMATION</div></div>
+  <div class="notice"><div><h3>THE RECORDS REMAIN.</h3><p>当機関は、あらゆる世界に存在する人物の情報を収集・保管しています。<br>記録対象の出自、時代、種別に制限はありません。<br>一部の記録は閲覧制限の対象となっています。</p></div><div class="stamp">ARCHIVE<br>OFFICIAL</div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>THE ARCHIVE © <span id="year"></span></span><span>ALL RECORDS ARE PRESERVED.</span><span>EST. UNKNOWN / LOCATION UNDISCLOSED</span></div></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close" aria-label="閉じる">×</button><div class="modal-label" id="mno"></div><h2 id="mname"></h2><div class="modal-label" id="msub"></div><div class="modal-rule"></div><div class="modal-body" id="mbody"></div></div></div>
+<script>
+// キャラクターを追加するときは、この配列に1人分の情報を追加してください。
+const characters = [
+ {id:"AR-0001",name:"記録サンプル",category:"人間",subtitle:"SAMPLE RECORD / 仮登録",initial:"01",profile:"この項目はサイトの表示確認用サンプルです。\n\n■ 性別：未設定\n■ 年齢：未設定\n■ 身長：未設定\n■ 外見：ここに外見の記録を記載します。\n■ 性格：ここに性格の記録を記載します。\n■ 備考：このサンプルを編集するか、削除して実際のキャラクターを登録してください。"}
+];
+const grid=document.getElementById('grid'), search=document.getElementById('search'), category=document.getElementById('category');
+function render(){
+ const q=search.value.trim().toLowerCase(), c=category.value;
+ const list=characters.filter(x=>(c==='all'||x.category===c)&&(`${x.id} ${x.name} ${x.subtitle}`.toLowerCase().includes(q)));
+ document.getElementById('count').textContent=String(characters.length).padStart(2,'0');
+ grid.innerHTML=list.length?list.map((x,i)=>`<article class="character" data-id="${x.id}"><div class="portrait"><span>${x.initial||String(i+1).padStart(2,'0')}</span></div><div class="card-info"><div class="record-no">${x.id}　/　${x.category}</div><div class="char-name">${escapeHTML(x.name)}</div><div class="char-sub">${escapeHTML(x.subtitle||'RECORD REGISTERED')}</div></div></article>`).join(''):'<div class="empty">該当する記録はありません。</div>';
+ document.querySelectorAll('.character').forEach(el=>el.addEventListener('click',()=>openRecord(el.dataset.id)));
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function openRecord(id){const x=characters.find(v=>v.id===id);if(!x)return;document.getElementById('mno').textContent=x.id+' / '+x.category;document.getElementById('mname').textContent=x.name;document.getElementById('msub').textContent=x.subtitle||'RECORD REGISTERED';document.getElementById('mbody').textContent=x.profile||'詳細記録は登録されていません。';document.getElementById('modal').classList.add('open');}
+search.addEventListener('input',render);category.addEventListener('change',render);
+document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
