@@ -81,12 +81,20 @@ footer{border-top:1px solid #ffffff1b;padding:28px 0 35px;text-align:center;colo
 // prompts: category と text を追加するとPROMPTに表示されます。
 // gender: 男性 / 女性 / その他
 const characters = [
- {name:"白鐘クロエ",gender:"女性",age:"年齢別の姿を掲載",images:["chloe.jpeg.PNG"],note:"黒髪と鮮やかなピンクのインナーカラー。螺旋を描く瞳が印象的なゴシックロリータの少女。",detail:"白鐘クロエ\n\n学生時代と大人になってからの姿を、ひとつのプロフィールにまとめた記録。\n\n外見：黒髪に鮮やかなピンクのインナーカラー。厚めの前髪と、くるくるとした髪型が特徴。瞳にはピンクの螺旋模様。\n\n性格：落ち着いた表情で丁寧に話す。控えめで、好きな相手の前では照れや反応がわかりやすい。\n\n好き：ホラー映画。ジャンルを問わず映画鑑賞。服のコーディネート。\n\n得意：服や小物の組み合わせを考えること。\n\n※学生時代・大人版の追加画像は、後からこのプロフィールに追加できます。",prompts:[]}
+ {name:"白鐘クロエ",gender:"女性",age:"年齢別の姿を掲載",slideImages:["chloe.jpeg.PNG"],libraryImages:["chloe.jpeg.PNG"],note:"黒髪と鮮やかなピンクのインナーカラー。螺旋を描く瞳が印象的なゴシックロリータの少女。",detail:"白鐘クロエ\n\n学生時代と大人になってからの姿を、ひとつのプロフィールにまとめた記録。\n\n外見：黒髪に鮮やかなピンクのインナーカラー。厚めの前髪と、くるくるとした髪型が特徴。瞳にはピンクの螺旋模様。\n\n性格：落ち着いた表情で丁寧に話す。控えめで、好きな相手の前では照れや反応がわかりやすい。\n\n好き：ホラー映画。ジャンルを問わず映画鑑賞。服のコーディネート。\n\n得意：服や小物の組み合わせを考えること。\n\n※学生時代・大人版の追加画像は、後からこのプロフィールに追加できます。",prompts:[]}
 ];
 const grid=document.getElementById('grid'),search=document.getElementById('search'),gender=document.getElementById('gender'),sort=document.getElementById('sort'),modal=document.getElementById('modal');
 let currentCharacter=null,currentImageIndex=0;
 let libraryImageIndex=0;
-function characterImages(c){return c.images&&c.images.length?c.images:(c.image?[c.image]:[])}
+function characterImages(c){
+ return c.slideImages&&c.slideImages.length
+ ? c.slideImages
+ : (c.images&&c.images.length?c.images:(c.image?[c.image]:[]));
+}
+
+function libraryImages(c){
+ return c.libraryImages||[];
+}
 function render(){
  let list=characters.filter(c=>(!gender.value||c.gender===gender.value)&&(`${c.name} ${c.note||''} ${c.detail||''}`).toLowerCase().includes(search.value.toLowerCase()));
  if(sort.value!=="new")list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));
@@ -128,8 +136,10 @@ function renderPrompts(){
  prompts.forEach((p,i)=>{const box=document.createElement('div');box.className='prompt-category';const head=document.createElement('div');head.className='prompt-category-head';const title=document.createElement('div');title.className='prompt-category-title';title.textContent=p.category||'PROMPT';const copy=document.createElement('button');copy.className='copy-one';copy.textContent='COPY';copy.onclick=()=>copyText(p.text||'');head.append(title,copy);const area=document.createElement('textarea');area.className='prompt-text';area.readOnly=true;area.value=p.text||'';area.setAttribute('aria-label',(p.category||'プロンプト')+'の内容');box.append(head,area);wrap.appendChild(box)});
 }
 function renderLibrary(){
- const wrap=document.getElementById('libraryGrid'),imgs=characterImages(currentCharacter);wrap.innerHTML='';
- document.getElementById('libraryNote').textContent=currentCharacter.libraryNote||'登録したイラストを一覧で閲覧できます。';
+ const wrap=document.getElementById('libraryGrid');
+wrap.innerHTML='';
+ document.getElementById('libraryNote').textContent=currentCharacter.libraryNote||'一部の掲載画像は、配布されているプロンプトを使用して生成しています。';
+ const imgs=libraryImages(currentCharacter);
  if(!imgs.length){wrap.innerHTML='<div class="library-empty">まだ画像は登録されていません。</div>';return}
  imgs.forEach((src,i)=>{
   const im=document.createElement('img');im.src=src;im.alt=currentCharacter.name+' '+(i+1);im.loading='lazy';
