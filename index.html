@@ -147,12 +147,12 @@ wrap.innerHTML='';
  });
 }
 function openLibraryLightbox(index){
- const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ const imgs=libraryImages(currentCharacter);if(!imgs.length)return;
  libraryImageIndex=index;renderLibraryLightbox();const box=document.getElementById('libraryLightbox');
  box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function renderLibraryLightbox(){
- const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ const imgs=libraryImages(currentCharacter);if(!imgs.length)return;
  document.getElementById('lightboxImage').src=imgs[libraryImageIndex];
  document.getElementById('lightboxImage').alt=currentCharacter.name+' '+(libraryImageIndex+1);
  document.getElementById('lightboxCount').textContent=String(libraryImageIndex+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');
@@ -160,7 +160,7 @@ function renderLibraryLightbox(){
  document.getElementById('lightboxNext').style.display=imgs.length>1?'block':'none';
 }
 function moveLibraryLightbox(step){
- const imgs=characterImages(currentCharacter);if(imgs.length<2)return;
+ const imgs=libraryImages(currentCharacter);if(imgs.length<2)return;
  libraryImageIndex=(libraryImageIndex+step+imgs.length)%imgs.length;renderLibraryLightbox();
 }
 function closeLibraryLightbox(){
