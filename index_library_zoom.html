@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111014">
+<title>OBSCURA | Personal Creative Archive</title>
+<meta name="description" content="OBSCURA is a personal creative archive.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap');
+:root{--bg:#111014;--panel:#19171d;--panel2:#211e26;--line:#49434f;--silver:#d5d0da;--muted:#a29aa8;--pink:#d9a9c0;--lav:#bcb0d4;--white:#f5f1f5;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans JP',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#332633 0,transparent 48%),var(--bg);color:var(--white);font-family:var(--sans);letter-spacing:.035em}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;position:sticky;top:0;background:#111014ef;backdrop-filter:blur(14px);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{font:600 27px var(--serif);letter-spacing:.19em}.brand small{display:block;font:9px var(--sans);letter-spacing:.25em;color:var(--muted);margin-top:-2px}.navlinks{display:flex;gap:25px;font:11px var(--serif);letter-spacing:.18em;color:var(--silver)}.navlinks a:hover{color:var(--pink)}
+.hero{padding:94px 0 75px;text-align:center}.eyebrow{font:10px var(--sans);letter-spacing:.32em;color:var(--pink)}h1{font:500 clamp(56px,10vw,104px)/.95 var(--serif);letter-spacing:.17em;margin:20px 0 12px;text-shadow:0 0 35px #d9a9c022}.subtitle{font:11px var(--sans);letter-spacing:.23em;color:var(--silver)}.hero-line{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:30px auto}.intro{max-width:560px;margin:auto;color:#c2bac7;font-size:12px;line-height:2.3}.ornament{color:var(--pink);font-size:13px;letter-spacing:.8em;margin-top:27px}
+.section{padding:35px 0 80px}.section-head{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:24px}.section-title{font:500 34px var(--serif);letter-spacing:.13em;margin:0}.section-sub{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:4px}.count{font:12px var(--serif);color:var(--pink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 25px}.search{flex:1;min-width:190px;background:#1b1920;border:1px solid var(--line);padding:12px 14px;color:var(--white);outline:none}.search:focus{border-color:var(--pink)}select{background:#1b1920;color:var(--silver);border:1px solid var(--line);padding:11px 13px;min-width:125px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.person{background:linear-gradient(145deg,#211e26,#17151a);border:1px solid #514956;border-radius:3px;overflow:hidden;cursor:pointer;transition:.25s}.person:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 12px 35px #0006}.portrait{height:300px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#514153,#25212b 60%,#19171d);position:relative;overflow:hidden}.portrait:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff26;z-index:1;pointer-events:none}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 28%}.portrait .symbol{font:64px var(--serif);color:#e0c9d9}.portrait .tag{position:absolute;top:22px;left:23px;font:9px var(--serif);letter-spacing:.2em;color:#f5dce9;text-shadow:0 1px 8px #000;z-index:2}.person-info{padding:16px 17px 18px}.person-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.person-name{font:24px var(--serif);letter-spacing:.08em;min-width:0}.record-number{font:10px var(--serif);letter-spacing:.12em;color:#aaa2ad;white-space:nowrap;padding-top:5px}.person-meta{font-size:10px;color:var(--muted);margin-top:6px}.person-note{font-size:10px;color:#c7becb;margin-top:12px;line-height:1.8}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed var(--line);color:var(--muted);font-size:12px;line-height:2}.empty strong{display:block;font:26px var(--serif);color:var(--silver);letter-spacing:.12em;margin-bottom:10px}
+.about{background:linear-gradient(120deg,#211c25,#17151a);border:1px solid var(--line);padding:28px;margin:15px 0 70px;display:flex;gap:25px;align-items:center}.about-mark{font:42px var(--serif);color:var(--pink)}.about h2{font:25px var(--serif);margin:0 0 8px;letter-spacing:.1em}.about p{font-size:11px;line-height:2;color:#c4bbc8;margin:0}
+footer{border-top:1px solid #ffffff1b;padding:28px 0 35px;text-align:center;color:var(--muted);font-size:9px;line-height:2.2;letter-spacing:.12em}.footbrand{font:20px var(--serif);letter-spacing:.2em;color:var(--silver);margin-bottom:6px}
+.modal{display:none;position:fixed;inset:0;background:#09080ce8;z-index:10;overflow:auto;padding:30px 16px}.modal.open{display:flex;align-items:center;justify-content:center}.modal-box{width:min(1000px,100%);background:#19171d;border:1px solid var(--line);position:relative;padding:28px;display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:30px;align-items:start;max-height:calc(100vh - 60px);overflow:auto}
+.close{position:absolute;right:14px;top:10px;border:0;background:none;color:var(--silver);font-size:27px;cursor:pointer;z-index:4}.modal-left{min-width:0}.slide-frame{position:relative;background:#211e26;border:1px solid #ffffff18;min-height:260px;display:grid;place-items:center;overflow:hidden}.modal-image{display:block;width:100%;height:440px;max-height:52vh;object-fit:contain}.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid #ffffff55;background:#111014b8;color:white;border-radius:50%;cursor:pointer;font-size:19px;display:none}.slide-arrow.show{display:block}.slide-prev{left:10px}.slide-next{right:10px}.slide-count{position:absolute;bottom:10px;right:12px;background:#111014b8;color:#eee;padding:4px 8px;font:11px var(--serif);letter-spacing:.1em}
+.tab-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.tab-button{border:1px solid #665b6b;background:#15131a;color:#c9c1ce;padding:13px 5px;font:600 14px var(--serif);letter-spacing:.13em;cursor:pointer;transition:.2s}.tab-button:hover{border-color:var(--pink);color:#fff}.tab-button.active{background:linear-gradient(120deg,#28415a,#1b2a40);border-color:#a8c4df;color:#f4f6fb;box-shadow:0 0 18px #9fc9e322}
+.modal-right{min-width:0;padding:8px 4px 4px}.modal-kicker{font:10px var(--serif);letter-spacing:.25em;color:var(--pink)}.modal-name{font:42px var(--serif);margin:8px 42px 4px 0}.modal-meta{font-size:10px;color:var(--muted);margin:8px 0 22px}.tab-panel{display:none}.tab-panel.active{display:block;animation:panelIn .25s ease}@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.modal-desc{font-size:12px;line-height:2.2;color:#c9c1ce;white-space:pre-line}.panel-heading{font:500 22px var(--serif);letter-spacing:.13em;color:var(--silver);margin:0 0 16px}.prompt-intro,.library-note{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 15px}.prompt-tools{display:flex;justify-content:flex-end;margin-bottom:12px}.copy-all,.copy-one{border:1px solid #77677b;background:#211d27;color:#eadde8;padding:8px 13px;font-size:10px;letter-spacing:.08em;cursor:pointer}.copy-all:hover,.copy-one:hover{border-color:var(--pink);background:#302431}.prompt-category{border:1px solid #49434f;background:#17151b;margin:0 0 12px;padding:13px}.prompt-category-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.prompt-category-title{font:16px var(--serif);letter-spacing:.08em;color:#e0d7e1}.prompt-text{width:100%;min-height:76px;resize:vertical;background:#100f14;border:1px solid #39333e;color:#d7ceda;padding:10px;font:11px/1.8 var(--sans)}.prompt-empty{padding:22px 15px;border:1px dashed #514956;text-align:center;color:var(--muted);font-size:11px;line-height:2}.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.library-grid img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #514956;background:#211e26}.library-empty{padding:22px 15px;border:1px dashed #514956;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+/* LIBRARY image lightbox */
+.lightbox{display:none;position:fixed;inset:0;z-index:30;background:#08070bea;padding:24px;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox-content{position:relative;width:min(100%,1100px);height:min(88vh,900px);display:flex;align-items:center;justify-content:center}
+.lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid #ffffff25;box-shadow:0 15px 60px #0009}
+.lightbox-close{position:absolute;top:-12px;right:-12px;width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#19171dee;color:#fff;font-size:27px;line-height:1;cursor:pointer;z-index:2}
+.lightbox-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#19171dcc;color:#fff;font-size:25px;cursor:pointer;z-index:2}
+.lightbox-prev{left:12px}.lightbox-next{right:12px}
+.lightbox-count{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:5px 11px;background:#111014d9;color:#eee;font:12px var(--serif);letter-spacing:.12em}
+.library-grid img{cursor:zoom-in;transition:border-color .2s,transform .2s}
+.library-grid img:hover{border-color:var(--pink);transform:scale(1.025)}
+@media(max-width:700px){.lightbox{padding:12px}.lightbox-content{height:82vh}.lightbox-close{top:4px;right:4px}.lightbox-arrow{width:36px;height:36px}.lightbox-prev{left:5px}.lightbox-next{right:5px}}
+
+@media(max-width:700px){.wrap{width:calc(100% - 30px)}header{height:66px}.navlinks{gap:13px;font-size:10px}.brand{font-size:23px}.hero{padding:72px 0 55px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.portrait{height:210px}.person-name{font-size:21px}.person-info{padding:13px}.about{padding:20px;gap:15px}.about-mark{font-size:32px}.modal{padding:12px 8px}.modal-box{grid-template-columns:1fr;gap:17px;padding:18px;max-height:calc(100vh - 24px);max-width:540px}.modal-image{height:300px;max-height:38vh}.modal-right{padding:0 2px 4px}.modal-name{font-size:34px}.tab-button{padding:11px 3px;font-size:13px}}
+@media(max-width:430px){.navlinks{gap:9px}.navlinks a{font-size:9px}.portrait{height:170px}.portrait .symbol{font-size:52px}.modal-image{height:260px}.modal-box{padding:15px}.modal-desc{font-size:11px}.library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">OBSCURA<small>PERSONAL CREATIVE ARCHIVE</small></a><nav class="navlinks"><a href="#home">HOME</a><a href="#records">ARCHIVE</a><a href="#about">ABOUT</a></nav></div></header>
+<main>
+<section class="hero wrap" id="home"><div class="eyebrow">✧ &nbsp; A COLLECTION OF ORIGINAL CHARACTERS &nbsp; ✧</div><h1>OBSCURA</h1><div class="subtitle">PERSONAL CREATIVE ARCHIVE</div><div class="hero-line"></div><p class="intro">世界のどこかにいる、さまざまな存在たち。<br>それぞれの物語と、そのかたちを残すための小さなアーカイブ。</p><div class="ornament">✦　⋆　✧　⋆　✦</div></section>
+<section class="section wrap" id="records"><div class="section-head"><div><h2 class="section-title">ARCHIVE</h2><div class="section-sub">CHARACTER INDEX / 記録一覧</div></div><div class="count"><span id="count">00</span> RECORDS</div></div>
+<div class="tools"><input class="search" id="search" placeholder="名前・キーワードで検索"><select id="gender"><option value="">すべての性別</option><option>男性</option><option>女性</option><option>その他</option></select><select id="sort"><option value="あ">名前順</option><option value="new">登録順</option></select></div><div class="grid" id="grid"></div></section>
+<section class="wrap" id="about"><div class="about"><div class="about-mark">❦</div><div><h2>ABOUT OBSCURA</h2><p>OBSCURAは、個人による創作キャラクターと作品をまとめたアーカイブサイトです。<br>ここに並ぶのは、さまざまな世界から生まれたオリジナルの存在たち。</p></div></div></section>
+</main>
+<footer><div class="footbrand">OBSCURA</div>PERSONAL CREATIVE ARCHIVE<br>本サイトは個人による創作・作品展示を目的とした非公式サイトです。<br>掲載されているキャラクター、設定、イラスト等は個人の創作物です。<br>© 2026 OBSCURA / ASTERCATALOG</footer>
+<div class="modal" id="modal"><div class="modal-box">
+<button class="close" id="close" aria-label="閉じる">×</button>
+<div class="modal-left">
+<div class="slide-frame"><img class="modal-image" id="mimage" src="chloe.jpeg.PNG" alt="白鐘クロエ"><button class="slide-arrow slide-prev" id="prevImage" aria-label="前の画像">‹</button><button class="slide-arrow slide-next" id="nextImage" aria-label="次の画像">›</button><div class="slide-count" id="slideCount">01 / 01</div></div>
+<div class="tab-list" role="tablist" aria-label="キャラクター詳細">
+<button class="tab-button active" data-tab="profile" role="tab" aria-selected="true">PROFILE</button><button class="tab-button" data-tab="prompt" role="tab" aria-selected="false">PROMPT</button><button class="tab-button" data-tab="library" role="tab" aria-selected="false">LIBRARY</button>
+</div>
+</div>
+<div class="modal-right">
+<div class="modal-kicker">CHARACTER RECORD</div><div class="modal-name" id="mname"></div><div class="modal-meta" id="mmeta"></div>
+<section class="tab-panel active" id="panel-profile"><div class="modal-desc" id="mdesc"></div></section>
+<section class="tab-panel" id="panel-prompt"><h3 class="panel-heading">PROMPT ARCHIVE</h3><p class="prompt-intro">カテゴリごとにプロンプトを保存できます。登録した文章は個別、またはまとめてコピーできます。</p><div class="prompt-tools"><button class="copy-all" id="copyAll">COPY ALL</button></div><div id="promptCategories"></div></section>
+<section class="tab-panel" id="panel-library"><h3 class="panel-heading">IMAGE LIBRARY</h3><p class="library-note" id="libraryNote">登録したイラストを一覧で閲覧できます。</p><div class="library-grid" id="libraryGrid"></div></section>
+</div></div></div>
+<div class="lightbox" id="libraryLightbox" aria-hidden="true">
+ <div class="lightbox-content">
+  <button class="lightbox-close" id="lightboxClose" aria-label="画像を閉じる">×</button>
+  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="前の画像">‹</button>
+  <img class="lightbox-image" id="lightboxImage" src="" alt="">
+  <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="次の画像">›</button>
+  <div class="lightbox-count" id="lightboxCount"></div>
+ </div>
+</div>
+<script>
+// キャラクターを増やすときは、この配列に1人ずつ情報を追加します。
+// images: 画像ファイル名を複数登録すると左側のスライドとLIBRARYに反映されます。
+// prompts: category と text を追加するとPROMPTに表示されます。
+// gender: 男性 / 女性 / その他
+const characters = [
+ {name:"白鐘クロエ",gender:"女性",age:"年齢別の姿を掲載",images:["chloe.jpeg.PNG"],note:"黒髪と鮮やかなピンクのインナーカラー。螺旋を描く瞳が印象的なゴシックロリータの少女。",detail:"白鐘クロエ\n\n学生時代と大人になってからの姿を、ひとつのプロフィールにまとめた記録。\n\n外見：黒髪に鮮やかなピンクのインナーカラー。厚めの前髪と、くるくるとした髪型が特徴。瞳にはピンクの螺旋模様。\n\n性格：落ち着いた表情で丁寧に話す。控えめで、好きな相手の前では照れや反応がわかりやすい。\n\n好き：ホラー映画。ジャンルを問わず映画鑑賞。服のコーディネート。\n\n得意：服や小物の組み合わせを考えること。\n\n※学生時代・大人版の追加画像は、後からこのプロフィールに追加できます。",prompts:[]}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),gender=document.getElementById('gender'),sort=document.getElementById('sort'),modal=document.getElementById('modal');
+let currentCharacter=null,currentImageIndex=0;
+let libraryImageIndex=0;
+function characterImages(c){return c.images&&c.images.length?c.images:(c.image?[c.image]:[])}
+function render(){
+ let list=characters.filter(c=>(!gender.value||c.gender===gender.value)&&(`${c.name} ${c.note||''} ${c.detail||''}`).toLowerCase().includes(search.value.toLowerCase()));
+ if(sort.value!=="new")list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+ document.getElementById('count').textContent=String(list.length).padStart(2,'0');grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="empty"><strong>NO RECORD FOUND</strong>該当するキャラクターはいません。</div>';return}
+ list.forEach((c,i)=>{
+  const imgs=characterImages(c),el=document.createElement('article');el.className='person';
+  el.innerHTML=`<div class="portrait">${imgs.length?`<img src="${imgs[0]}" alt="">`:`<span class="symbol">✧</span>`}</div><div class="person-info"><div class="person-title"><div class="person-name"></div><span class="record-number">NO. ${String(i+1).padStart(3,'0')}</span></div><div class="person-meta"></div><div class="person-note"></div></div>`;
+  el.querySelector('.person-name').textContent=c.name;el.querySelector('.person-meta').textContent=[c.gender,c.age].filter(Boolean).join(' / ');el.querySelector('.person-note').textContent=c.note||'';
+  el.onclick=()=>openCharacter(c);grid.appendChild(el);
+ });
+}
+function openCharacter(c){
+ currentCharacter=c;currentImageIndex=0;
+ document.getElementById('mname').textContent=c.name;
+ document.getElementById('mmeta').textContent=[c.gender,c.age].filter(Boolean).join(' / ');
+ document.getElementById('mdesc').textContent=c.detail||c.note||'';
+ renderImages();renderPrompts();renderLibrary();setTab('profile');modal.classList.add('open');
+}
+function renderImages(){
+ const imgs=characterImages(currentCharacter),im=document.getElementById('mimage');
+ if(!imgs.length){im.style.display='none';document.getElementById('slideCount').style.display='none';document.getElementById('prevImage').classList.remove('show');document.getElementById('nextImage').classList.remove('show');return}
+ im.style.display='block';im.src=imgs[currentImageIndex];im.alt=currentCharacter.name;
+ document.getElementById('slideCount').style.display=imgs.length>1?'block':'none';
+ document.getElementById('slideCount').textContent=String(currentImageIndex+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');
+ document.getElementById('prevImage').classList.toggle('show',imgs.length>1);document.getElementById('nextImage').classList.toggle('show',imgs.length>1);
+}
+function moveImage(step){const imgs=characterImages(currentCharacter);if(imgs.length<2)return;currentImageIndex=(currentImageIndex+step+imgs.length)%imgs.length;renderImages()}
+document.getElementById('prevImage').onclick=()=>moveImage(-1);document.getElementById('nextImage').onclick=()=>moveImage(1);
+function setTab(tab){
+ document.querySelectorAll('.tab-button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});
+ document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+tab));
+}
+document.querySelectorAll('.tab-button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function renderPrompts(){
+ const wrap=document.getElementById('promptCategories'),prompts=currentCharacter.prompts||[];wrap.innerHTML='';
+ if(!prompts.length){wrap.innerHTML='<div class="prompt-empty">まだプロンプトは登録されていません。<br>キャラクターの prompts にカテゴリと文章を追加すると、ここに表示されます。</div>';document.getElementById('copyAll').disabled=true;document.getElementById('copyAll').style.opacity='.45';return}
+ document.getElementById('copyAll').disabled=false;document.getElementById('copyAll').style.opacity='1';
+ prompts.forEach((p,i)=>{const box=document.createElement('div');box.className='prompt-category';const head=document.createElement('div');head.className='prompt-category-head';const title=document.createElement('div');title.className='prompt-category-title';title.textContent=p.category||'PROMPT';const copy=document.createElement('button');copy.className='copy-one';copy.textContent='COPY';copy.onclick=()=>copyText(p.text||'');head.append(title,copy);const area=document.createElement('textarea');area.className='prompt-text';area.readOnly=true;area.value=p.text||'';area.setAttribute('aria-label',(p.category||'プロンプト')+'の内容');box.append(head,area);wrap.appendChild(box)});
+}
+function renderLibrary(){
+ const wrap=document.getElementById('libraryGrid'),imgs=characterImages(currentCharacter);wrap.innerHTML='';
+ document.getElementById('libraryNote').textContent=currentCharacter.libraryNote||'登録したイラストを一覧で閲覧できます。';
+ if(!imgs.length){wrap.innerHTML='<div class="library-empty">まだ画像は登録されていません。</div>';return}
+ imgs.forEach((src,i)=>{
+  const im=document.createElement('img');im.src=src;im.alt=currentCharacter.name+' '+(i+1);im.loading='lazy';
+  im.addEventListener('click',()=>openLibraryLightbox(i));wrap.appendChild(im)
+ });
+}
+function openLibraryLightbox(index){
+ const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ libraryImageIndex=index;renderLibraryLightbox();const box=document.getElementById('libraryLightbox');
+ box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function renderLibraryLightbox(){
+ const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ document.getElementById('lightboxImage').src=imgs[libraryImageIndex];
+ document.getElementById('lightboxImage').alt=currentCharacter.name+' '+(libraryImageIndex+1);
+ document.getElementById('lightboxCount').textContent=String(libraryImageIndex+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');
+ document.getElementById('lightboxPrev').style.display=imgs.length>1?'block':'none';
+ document.getElementById('lightboxNext').style.display=imgs.length>1?'block':'none';
+}
+function moveLibraryLightbox(step){
+ const imgs=characterImages(currentCharacter);if(imgs.length<2)return;
+ libraryImageIndex=(libraryImageIndex+step+imgs.length)%imgs.length;renderLibraryLightbox();
+}
+function closeLibraryLightbox(){
+ const box=document.getElementById('libraryLightbox');box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+document.getElementById('lightboxClose').onclick=closeLibraryLightbox;
+document.getElementById('lightboxPrev').onclick=()=>moveLibraryLightbox(-1);
+document.getElementById('lightboxNext').onclick=()=>moveLibraryLightbox(1);
+document.getElementById('libraryLightbox').addEventListener('click',e=>{if(e.target.id==='libraryLightbox')closeLibraryLightbox()});
+async function copyText(value){
+ if(!value)return;
+ try{await navigator.clipboard.writeText(value);alert('コピーしました！')}
+ catch(e){const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');alert('コピーしました！')}catch(err){alert('コピーできませんでした。文章を長押ししてコピーしてください。')}area.remove()}
+}
+document.getElementById('copyAll').onclick=()=>{const ps=(currentCharacter?.prompts||[]).filter(p=>p.text&&p.text.trim());copyText(ps.map(p=>'['+(p.category||'PROMPT')+']\n'+p.text.trim()).join('\n\n'))};
+[search,gender,sort].forEach(x=>x.addEventListener('input',render));
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(document.getElementById('libraryLightbox').classList.contains('open'))closeLibraryLightbox();
+  else modal.classList.remove('open');
+ }
+ if(document.getElementById('libraryLightbox').classList.contains('open')){
+  if(e.key==='ArrowLeft')moveLibraryLightbox(-1);
+  if(e.key==='ArrowRight')moveLibraryLightbox(1);
+ }else if(modal.classList.contains('open')){
+  if(e.key==='ArrowLeft')moveImage(-1);
+  if(e.key==='ArrowRight')moveImage(1);
+ }
+});
+render();
+</script>
+</body></html>
