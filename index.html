@@ -26,6 +26,19 @@ footer{border-top:1px solid #ffffff1b;padding:28px 0 35px;text-align:center;colo
 .tab-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.tab-button{border:1px solid #665b6b;background:#15131a;color:#c9c1ce;padding:13px 5px;font:600 14px var(--serif);letter-spacing:.13em;cursor:pointer;transition:.2s}.tab-button:hover{border-color:var(--pink);color:#fff}.tab-button.active{background:linear-gradient(120deg,#28415a,#1b2a40);border-color:#a8c4df;color:#f4f6fb;box-shadow:0 0 18px #9fc9e322}
 .modal-right{min-width:0;padding:8px 4px 4px}.modal-kicker{font:10px var(--serif);letter-spacing:.25em;color:var(--pink)}.modal-name{font:42px var(--serif);margin:8px 42px 4px 0}.modal-meta{font-size:10px;color:var(--muted);margin:8px 0 22px}.tab-panel{display:none}.tab-panel.active{display:block;animation:panelIn .25s ease}@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .modal-desc{font-size:12px;line-height:2.2;color:#c9c1ce;white-space:pre-line}.panel-heading{font:500 22px var(--serif);letter-spacing:.13em;color:var(--silver);margin:0 0 16px}.prompt-intro,.library-note{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 15px}.prompt-tools{display:flex;justify-content:flex-end;margin-bottom:12px}.copy-all,.copy-one{border:1px solid #77677b;background:#211d27;color:#eadde8;padding:8px 13px;font-size:10px;letter-spacing:.08em;cursor:pointer}.copy-all:hover,.copy-one:hover{border-color:var(--pink);background:#302431}.prompt-category{border:1px solid #49434f;background:#17151b;margin:0 0 12px;padding:13px}.prompt-category-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.prompt-category-title{font:16px var(--serif);letter-spacing:.08em;color:#e0d7e1}.prompt-text{width:100%;min-height:76px;resize:vertical;background:#100f14;border:1px solid #39333e;color:#d7ceda;padding:10px;font:11px/1.8 var(--sans)}.prompt-empty{padding:22px 15px;border:1px dashed #514956;text-align:center;color:var(--muted);font-size:11px;line-height:2}.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.library-grid img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #514956;background:#211e26}.library-empty{padding:22px 15px;border:1px dashed #514956;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+/* LIBRARY image lightbox */
+.lightbox{display:none;position:fixed;inset:0;z-index:30;background:#08070bea;padding:24px;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox-content{position:relative;width:min(100%,1100px);height:min(88vh,900px);display:flex;align-items:center;justify-content:center}
+.lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid #ffffff25;box-shadow:0 15px 60px #0009}
+.lightbox-close{position:absolute;top:-12px;right:-12px;width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#19171dee;color:#fff;font-size:27px;line-height:1;cursor:pointer;z-index:2}
+.lightbox-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#19171dcc;color:#fff;font-size:25px;cursor:pointer;z-index:2}
+.lightbox-prev{left:12px}.lightbox-next{right:12px}
+.lightbox-count{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:5px 11px;background:#111014d9;color:#eee;font:12px var(--serif);letter-spacing:.12em}
+.library-grid img{cursor:zoom-in;transition:border-color .2s,transform .2s}
+.library-grid img:hover{border-color:var(--pink);transform:scale(1.025)}
+@media(max-width:700px){.lightbox{padding:12px}.lightbox-content{height:82vh}.lightbox-close{top:4px;right:4px}.lightbox-arrow{width:36px;height:36px}.lightbox-prev{left:5px}.lightbox-next{right:5px}}
+
 @media(max-width:700px){.wrap{width:calc(100% - 30px)}header{height:66px}.navlinks{gap:13px;font-size:10px}.brand{font-size:23px}.hero{padding:72px 0 55px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.portrait{height:210px}.person-name{font-size:21px}.person-info{padding:13px}.about{padding:20px;gap:15px}.about-mark{font-size:32px}.modal{padding:12px 8px}.modal-box{grid-template-columns:1fr;gap:17px;padding:18px;max-height:calc(100vh - 24px);max-width:540px}.modal-image{height:300px;max-height:38vh}.modal-right{padding:0 2px 4px}.modal-name{font-size:34px}.tab-button{padding:11px 3px;font-size:13px}}
 @media(max-width:430px){.navlinks{gap:9px}.navlinks a{font-size:9px}.portrait{height:170px}.portrait .symbol{font-size:52px}.modal-image{height:260px}.modal-box{padding:15px}.modal-desc{font-size:11px}.library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -53,6 +66,15 @@ footer{border-top:1px solid #ffffff1b;padding:28px 0 35px;text-align:center;colo
 <section class="tab-panel" id="panel-prompt"><h3 class="panel-heading">PROMPT ARCHIVE</h3><p class="prompt-intro">カテゴリごとにプロンプトを保存できます。登録した文章は個別、またはまとめてコピーできます。</p><div class="prompt-tools"><button class="copy-all" id="copyAll">COPY ALL</button></div><div id="promptCategories"></div></section>
 <section class="tab-panel" id="panel-library"><h3 class="panel-heading">IMAGE LIBRARY</h3><p class="library-note" id="libraryNote">登録したイラストを一覧で閲覧できます。</p><div class="library-grid" id="libraryGrid"></div></section>
 </div></div></div>
+<div class="lightbox" id="libraryLightbox" aria-hidden="true">
+ <div class="lightbox-content">
+  <button class="lightbox-close" id="lightboxClose" aria-label="画像を閉じる">×</button>
+  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="前の画像">‹</button>
+  <img class="lightbox-image" id="lightboxImage" src="" alt="">
+  <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="次の画像">›</button>
+  <div class="lightbox-count" id="lightboxCount"></div>
+ </div>
+</div>
 <script>
 // キャラクターを増やすときは、この配列に1人ずつ情報を追加します。
 // images: 画像ファイル名を複数登録すると左側のスライドとLIBRARYに反映されます。
@@ -63,6 +85,7 @@ const characters = [
 ];
 const grid=document.getElementById('grid'),search=document.getElementById('search'),gender=document.getElementById('gender'),sort=document.getElementById('sort'),modal=document.getElementById('modal');
 let currentCharacter=null,currentImageIndex=0;
+let libraryImageIndex=0;
 function characterImages(c){return c.images&&c.images.length?c.images:(c.image?[c.image]:[])}
 function render(){
  let list=characters.filter(c=>(!gender.value||c.gender===gender.value)&&(`${c.name} ${c.note||''} ${c.detail||''}`).toLowerCase().includes(search.value.toLowerCase()));
@@ -108,8 +131,35 @@ function renderLibrary(){
  const wrap=document.getElementById('libraryGrid'),imgs=characterImages(currentCharacter);wrap.innerHTML='';
  document.getElementById('libraryNote').textContent=currentCharacter.libraryNote||'登録したイラストを一覧で閲覧できます。';
  if(!imgs.length){wrap.innerHTML='<div class="library-empty">まだ画像は登録されていません。</div>';return}
- imgs.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.alt=currentCharacter.name+' '+(i+1);im.loading='lazy';wrap.appendChild(im)});
+ imgs.forEach((src,i)=>{
+  const im=document.createElement('img');im.src=src;im.alt=currentCharacter.name+' '+(i+1);im.loading='lazy';
+  im.addEventListener('click',()=>openLibraryLightbox(i));wrap.appendChild(im)
+ });
 }
+function openLibraryLightbox(index){
+ const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ libraryImageIndex=index;renderLibraryLightbox();const box=document.getElementById('libraryLightbox');
+ box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function renderLibraryLightbox(){
+ const imgs=characterImages(currentCharacter);if(!imgs.length)return;
+ document.getElementById('lightboxImage').src=imgs[libraryImageIndex];
+ document.getElementById('lightboxImage').alt=currentCharacter.name+' '+(libraryImageIndex+1);
+ document.getElementById('lightboxCount').textContent=String(libraryImageIndex+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');
+ document.getElementById('lightboxPrev').style.display=imgs.length>1?'block':'none';
+ document.getElementById('lightboxNext').style.display=imgs.length>1?'block':'none';
+}
+function moveLibraryLightbox(step){
+ const imgs=characterImages(currentCharacter);if(imgs.length<2)return;
+ libraryImageIndex=(libraryImageIndex+step+imgs.length)%imgs.length;renderLibraryLightbox();
+}
+function closeLibraryLightbox(){
+ const box=document.getElementById('libraryLightbox');box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+document.getElementById('lightboxClose').onclick=closeLibraryLightbox;
+document.getElementById('lightboxPrev').onclick=()=>moveLibraryLightbox(-1);
+document.getElementById('lightboxNext').onclick=()=>moveLibraryLightbox(1);
+document.getElementById('libraryLightbox').addEventListener('click',e=>{if(e.target.id==='libraryLightbox')closeLibraryLightbox()});
 async function copyText(value){
  if(!value)return;
  try{await navigator.clipboard.writeText(value);alert('コピーしました！')}
@@ -119,7 +169,19 @@ document.getElementById('copyAll').onclick=()=>{const ps=(currentCharacter?.prom
 [search,gender,sort].forEach(x=>x.addEventListener('input',render));
 document.getElementById('close').onclick=()=>modal.classList.remove('open');
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');if(modal.classList.contains('open')&&e.key==='ArrowLeft')moveImage(-1);if(modal.classList.contains('open')&&e.key==='ArrowRight')moveImage(1)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(document.getElementById('libraryLightbox').classList.contains('open'))closeLibraryLightbox();
+  else modal.classList.remove('open');
+ }
+ if(document.getElementById('libraryLightbox').classList.contains('open')){
+  if(e.key==='ArrowLeft')moveLibraryLightbox(-1);
+  if(e.key==='ArrowRight')moveLibraryLightbox(1);
+ }else if(modal.classList.contains('open')){
+  if(e.key==='ArrowLeft')moveImage(-1);
+  if(e.key==='ArrowRight')moveImage(1);
+ }
+});
 render();
 </script>
 </body></html>
