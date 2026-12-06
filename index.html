@@ -81,7 +81,8 @@ footer{border-top:1px solid #ffffff1b;padding:28px 0 35px;text-align:center;colo
 // prompts: category と text を追加するとPROMPTに表示されます。
 // gender: 男性 / 女性 / その他
 const characters = [
- {name:"白鐘クロエ",gender:"女性",age:"年齢別の姿を掲載",slideImages:["chloe.jpeg.PNG"],libraryImages:["chloe.jpeg.PNG"],note:"黒髪と鮮やかなピンクのインナーカラー。螺旋を描く瞳が印象的なゴシックロリータの少女。",detail:"白鐘クロエ\n\n学生時代と大人になってからの姿を、ひとつのプロフィールにまとめた記録。\n\n外見：黒髪に鮮やかなピンクのインナーカラー。厚めの前髪と、くるくるとした髪型が特徴。瞳にはピンクの螺旋模様。\n\n性格：落ち着いた表情で丁寧に話す。控えめで、好きな相手の前では照れや反応がわかりやすい。\n\n好き：ホラー映画。ジャンルを問わず映画鑑賞。服のコーディネート。\n\n得意：服や小物の組み合わせを考えること。\n\n※学生時代・大人版の追加画像は、後からこのプロフィールに追加できます。",prompts:[]}
+ {name:"白鐘クロエ",gender:"女性",age:"unknown",slideImages:["chloe.jpeg.PNG","chloe2.png","chloe3.png","chloe4.png"],
+libraryImages:["chloe.jpeg.PNG","chloe2.png","chloe3.png","chloe4.png"],note:"黒髪と鮮やかなピンクのインナーカラー。螺旋を描く瞳が印象的なゴシックロリータの少女。",detail:"白鐘クロエ\n\n外見：黒髪に鮮やかなピンクのインナーカラー。厚めのぱっつん前髪と、コロネツインテールが特徴。ピンクの瞳には螺旋模様。\n\n性格：物静かでおっとりした、どこか浮世離れした雰囲気。静かで上品な佇まいだが、自分の好きに真っ直ぐな女の子。\n\n好き：映画鑑賞。特にホラー映画。コーディネート。\n\n得意：服や小物の組み合わせを考えること。",prompts:[]}
 ];
 const grid=document.getElementById('grid'),search=document.getElementById('search'),gender=document.getElementById('gender'),sort=document.getElementById('sort'),modal=document.getElementById('modal');
 let currentCharacter=null,currentImageIndex=0;
